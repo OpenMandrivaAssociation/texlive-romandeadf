@@ -1,9 +1,10 @@
 %global tl_name romandeadf
 %global tl_revision 79618
+%global tl_version 2.1
 
 Name:		texlive-%{tl_name}
 Epoch:		1
-Version:	2.1
+Version:	%{tl_version}
 Release:	%{tl_revision}.1
 Summary:	Romande ADF fonts and LaTeX support
 Group:		Publishing
@@ -14,7 +15,8 @@ Source1:	https://mirrors.ctan.org/systems/texlive/tlnet/archive/romandeadf.doc.r
 Source2:	https://mirrors.ctan.org/systems/texlive/tlnet/archive/romandeadf.source.r%{tl_revision}.tar.xz
 BuildArch:	noarch
 BuildSystem:	texlive
-Provides:	texlive(%{tl_name}) = %{tl_revision}
+Requires:	texlive-tlpkg
+Provides:	texlive(%{tl_name}) = %{version}
 
 %description
 Romande ADF is a serif font family with oldstyle figures, designed as a
@@ -29,3 +31,10 @@ files provide access to these features in LaTeX as explained in the
 documentation. The LaTeX support requires the nfssext-cfr and the
 xkeyval packages.
 
+
+%install -a
+mkdir -p %{buildroot}%{_texmf_updmap_d}
+cat > %{buildroot}%{_texmf_updmap_d}/%{tl_name} <<'TL_DROPIN_EOF'
+# from romandeadf:
+Map yrd.map
+TL_DROPIN_EOF
